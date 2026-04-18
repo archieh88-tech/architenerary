@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architinerary — Luxury Travel, Planned & Handled</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #060d14;
+  --navy-mid: #0b1929;
+  --navy-light: #112338;
+  --cream: #e8e2d9;
+  --cream-dim: #9aabb8;
+  --gold: #c9a84c;
+  --gold-dim: #8a6e2e;
+  --white: #f5f1eb;
+  --text: #d0c8bc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── UTILITIES ── */
+.gold { color: var(--gold); }
+.serif { font-family: 'Cormorant Garamond', serif; }
+.dim { color: var(--cream-dim); }
+
+section { padding: 100px 40px; }
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.container-wide {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px auto;
+  max-width: 300px;
+  justify-content: center;
+}
+.divider-line { flex: 1; height: 1px; background: var(--navy-light); }
+.divider-dot { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+/* ── LABEL ── */
+.eyebrow {
+  font-family: 'Raleway', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* ─────────────────────────────────────
+   SECTION 1: HERO
+───────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(11,25,41,0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-brand {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 200;
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-indent: 10px;
+  margin-bottom: 6px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s forwards;
+}
+
+.hero-tagline-small {
+  font-family: 'Raleway', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin-bottom: 60px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.4s forwards;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(38px, 7vw, 72px);
+  line-height: 1.15;
+  color: var(--white);
+  max-width: 800px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 50px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 18px 48px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Raleway', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeUp 1s ease 1s forwards;
+}
+
+.btn-primary:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.4s forwards;
+}
+
+.hero-scroll span {
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--navy-light);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ─────────────────────────────────────
+   SECTION 2: THE PROBLEM (ICP Pain)
+───────────────────────────────────── */
+#problem {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--navy-light);
+  border-bottom: 1px solid var(--navy-light);
+}
+
+.problem-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.problem-sub {
+  text-align: center;
+  color: var(--cream-dim);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 auto 60px;
+}
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px;
+  margin-top: 40px;
+}
+
+.pain-card {
+  background: var(--navy);
+  padding: 36px 32px;
+  border-left: 2px solid var(--navy-light);
+  transition: border-color 0.3s ease;
+}
+
+.pain-card:hover { border-color: var(--gold-dim); }
+
+.pain-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--navy-light);
+  line-height: 1;
+  margin-bottom: 16px;
+  transition: color 0.3s ease;
+}
+
+.pain-card:hover .pain-number { color: var(--gold-dim); }
+
+.pain-title {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.pain-desc {
+  font-size: 13px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────
+   SECTION 3: ICP — WHO THIS IS FOR
+───────────────────────────────────── */
+#icp {
+  text-align: center;
+}
+
+.icp-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px);
+  margin-bottom: 16px;
+}
+
+.icp-intro {
+  color: var(--cream-dim);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 60px;
+}
+
+.icp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--navy-light);
+  border: 1px solid var(--navy-light);
+  margin-bottom: 60px;
+}
+
+.icp-item {
+  background: var(--navy);
+  padding: 40px 28px;
+  text-align: left;
+}
+
+.icp-icon {
+  font-size: 22px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.icp-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.icp-text {
+  font-size: 13px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+}
+
+.icp-not {
+  background: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  padding: 32px 40px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.icp-not-title {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin-bottom: 16px;
+}
+
+.icp-not-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icp-not-list li {
+  font-size: 13px;
+  color: var(--cream-dim);
+  padding-left: 20px;
+  position: relative;
+}
+
+.icp-not-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--navy-light);
+}
+
+/* ─────────────────────────────────────
+   SECTION 4: VALUE PROPOSITION
+───────────────────────────────────── */
+#value {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--navy-light);
+  border-bottom: 1px solid var(--navy-light);
+}
+
+.value-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.value-sub {
+  text-align: center;
+  color: var(--cream-dim);
+  font-size: 14px;
+  max-width: 520px;
+  margin: 0 auto 70px;
+  line-height: 1.8;
+}
+
+.value-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.value-step {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--navy-light);
+  align-items: start;
+}
+
+.value-step:last-child { border-bottom: none; }
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--navy-light);
+  line-height: 1;
+}
+
+.step-content {}
+
+.step-title {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--cream-dim);
+  line-height: 1.8;
+}
+
+/* ─────────────────────────────────────
+   SECTION 5: PRICING
+───────────────────────────────────── */
+#pricing {
+  text-align: center;
+}
+
+.pricing-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px);
+  margin-bottom: 16px;
+}
+
+.pricing-sub {
+  color: var(--cream-dim);
+  font-size: 14px;
+  max-width: 480px;
+  margin: 0 auto 70px;
+  line-height: 1.8;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px;
+  max-width: 940px;
+  margin: 0 auto 60px;
+  background: var(--navy-light);
+  border: 1px solid var(--navy-light);
+}
+
+.pricing-card {
+  background: var(--navy);
+  padding: 48px 36px;
+  text-align: left;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.pricing-card.featured {
+  background: var(--navy-mid);
+  border-top: 2px solid var(--gold);
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+}
+
+.pricing-tier {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.pricing-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.pricing-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.pricing-price span {
+  font-size: 16px;
+  color: var(--cream-dim);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+}
+
+.pricing-desc {
+  font-size: 12px;
+  color: var(--cream-dim);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.pricing-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.pricing-list li {
+  font-size: 13px;
+  color: var(--text);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.pricing-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.pricing-cta {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--navy-light);
+  color: var(--cream-dim);
+  font-family: 'Raleway', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pricing-cta:hover, .pricing-card.featured .pricing-cta {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.pricing-note {
+  font-size: 12px;
+  color: var(--cream-dim);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ─────────────────────────────────────
+   SECTION 6: GUARANTEE
+───────────────────────────────────── */
+#guarantee {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--navy-light);
+  border-bottom: 1px solid var(--navy-light);
+}
+
+.guarantee-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.guarantee-seal {
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--gold);
+  position: relative;
+}
+
+.guarantee-seal::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--navy-light);
+  border-radius: 50%;
+}
+
+.guarantee-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 24px;
+}
+
+.guarantee-text {
+  font-size: 14px;
+  color: var(--cream-dim);
+  line-height: 1.9;
+  margin-bottom: 48px;
+}
+
+.guarantee-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2px;
+  background: var(--navy-light);
+  border: 1px solid var(--navy-light);
+}
+
+.guarantee-point {
+  background: var(--navy);
+  padding: 28px 24px;
+  text-align: left;
+}
+
+.gp-title {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.gp-text {
+  font-size: 12px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────
+   SECTION 7: VS COMPETITORS
+───────────────────────────────────── */
+#versus {
+  text-align: center;
+}
+
+.versus-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px);
+  margin-bottom: 16px;
+}
+
+.versus-sub {
+  color: var(--cream-dim);
+  font-size: 14px;
+  max-width: 480px;
+  margin: 0 auto 60px;
+  line-height: 1.8;
+}
+
+.versus-table {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  border-collapse: collapse;
+}
+
+.versus-table th {
+  padding: 16px 20px;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--navy-light);
+}
+
+.versus-table th:first-child { text-align: left; color: var(--cream-dim); }
+.versus-table th:nth-child(2) { color: var(--cream-dim); }
+.versus-table th:nth-child(3) { color: var(--cream-dim); }
+.versus-table th:last-child { color: var(--gold); }
+
+.versus-table td {
+  padding: 18px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  vertical-align: middle;
+}
+
+.versus-table td:first-child {
+  text-align: left;
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.versus-table tr:last-child td { border-bottom: none; }
+.versus-table tr:hover td { background: rgba(255,255,255,0.01); }
+
+.check { color: var(--gold); font-size: 16px; }
+.cross { color: var(--navy-light); font-size: 16px; }
+.partial { color: var(--cream-dim); font-size: 13px; }
+
+.versus-table td:last-child { background: rgba(201,168,76,0.03); }
+
+/* ─────────────────────────────────────
+   SECTION 8: FINAL CTA
+───────────────────────────────────── */
+#cta {
+  text-align: center;
+  padding: 120px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.cta-headline em { font-style: italic; color: var(--gold); }
+
+.cta-sub {
+  color: var(--cream-dim);
+  font-size: 14px;
+  max-width: 460px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+}
+
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cta-note {
+  font-size: 11px;
+  color: var(--navy-light);
+  letter-spacing: 2px;
+}
+
+/* ─────────────────────────────────────
+   FOOTER
+───────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--navy-light);
+  padding: 40px;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 200;
+  font-size: 18px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin-bottom: 8px;
+}
+
+.footer-tag {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--navy-light);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  section { padding: 70px 24px; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .icp-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .versus-table th:nth-child(2),
+  .versus-table td:nth-child(2) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-brand">Architinerary</div>
+  <div class="hero-tagline-small">Your trip, architected.</div>
+
+  <h1 class="hero-headline">
+    You found the hotel.<br>
+    Now let us handle <em>everything else.</em>
+  </h1>
+
+  <p class="hero-sub">
+    We plan and manage luxury travel experiences end to end — from the first hotel search to the last transfer home. You arrive. You enjoy. We handle the rest.
+  </p>
+
+  <a href="#pricing" class="btn-primary">View Packages</a>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     THE PROBLEM
+════════════════════════════════════ -->
+<section id="problem">
+  <div class="container">
+    <span class="eyebrow" style="text-align:center;display:block">The Problem</span>
+    <h2 class="problem-headline">
+      Luxury travel is broken<br>for the people who can afford it.
+    </h2>
+    <p class="problem-sub">
+      You have the budget. You have the destination. What you don't have is the time, the access, or anyone taking full responsibility for the experience.
+    </p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-number">01</div>
+        <div class="pain-title">Nobody Owns It</div>
+        <div class="pain-desc">You're coordinating the hotel, the restaurant, the transfer, the excursion — all separately. One thing goes wrong and the whole trip unravels.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">02</div>
+        <div class="pain-title">Looks Great Online</div>
+        <div class="pain-desc">The Instagram feed lied. The pool was under renovation. The restaurant was fully booked. The transfer never showed. You paid a premium for disappointment.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">03</div>
+        <div class="pain-title">No Accountability</div>
+        <div class="pain-desc">When something goes wrong, the hotel blames the booking platform, the platform blames the supplier. Nobody picks up the phone and fixes it.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">04</div>
+        <div class="pain-title">Generic Planning</div>
+        <div class="pain-desc">Every itinerary looks the same. Top-rated TripAdvisor spots. The obvious restaurants. Nothing that feels designed specifically for you.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">05</div>
+        <div class="pain-title">Your Time Is Wasted</div>
+        <div class="pain-desc">Hours lost to research, reviews, booking tabs, WhatsApp groups. Your time is worth more than the trip itself. Yet here you are, planning it yourself.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">06</div>
+        <div class="pain-title">No Access</div>
+        <div class="pain-desc">The best restaurants are fully booked. The private beach club has a waitlist. The suite upgrade goes to someone who knew who to call. You didn't.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     ICP — WHO THIS IS FOR
+════════════════════════════════════ -->
+<section id="icp">
+  <div class="container">
+    <span class="eyebrow" style="text-align:center;display:block">Who This Is For</span>
+    <h2 class="icp-headline">Built for a specific kind of traveller.</h2>
+    <p class="icp-intro">
+      Architinerary is not for everyone. It is for the few who expect more than a booking confirmation and a good luck.
+    </p>
+
+    <div class="icp-grid">
+      <div class="icp-item">
+        <span class="icp-icon">✦</span>
+        <div class="icp-label">Entrepreneurs & Founders</div>
+        <div class="icp-text">Your time is your most valuable asset. Spending it on travel research is a poor investment. Hand it over.</div>
+      </div>
+      <div class="icp-item">
+        <span class="icp-icon">✦</span>
+        <div class="icp-label">High Earners, 28–50</div>
+        <div class="icp-text">You've earned the right to travel properly. You have the budget. What's missing is someone who knows exactly how to spend it.</div>
+      </div>
+      <div class="icp-item">
+        <span class="icp-icon">✦</span>
+        <div class="icp-label">First-Class Travellers</div>
+        <div class="icp-text">You fly business or first. You stay in 5-star hotels. Your ground experience should match what's above the clouds.</div>
+      </div>
+      <div class="icp-item">
+        <span class="icp-icon">✦</span>
+        <div class="icp-label">Couples & Occasions</div>
+        <div class="icp-text">Honeymoons, anniversaries, milestone birthdays. Moments that cannot be replanned. You need someone who understands what's at stake.</div>
+      </div>
+      <div class="icp-item">
+        <span class="icp-icon">✦</span>
+        <div class="icp-label">Social-First Explorers</div>
+        <div class="icp-text">You found the hotel on TikTok or Instagram. You want to go there. You just don't want to figure out the rest. We do.</div>
+      </div>
+      <div class="icp-item">
+        <span class="icp-icon">✦</span>
+        <div class="icp-label">Repeat Luxury Travellers</div>
+        <div class="icp-text">You've done the standard luxury trip. Now you want something that actually feels different. Curated. Considered. Yours.</div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="icp-not">
+      <div class="icp-not-title">This is not for you if</div>
+      <ul class="icp-not-list">
+        <li>You enjoy researching and planning your own trips</li>
+        <li>Your budget is under £3,000 per trip</li>
+        <li>You're happy with package holidays and all-inclusives</li>
+        <li>You're looking for the cheapest way to travel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     VALUE PROPOSITION — HOW IT WORKS
+════════════════════════════════════ -->
+<section id="value">
+  <div class="container">
+    <span class="eyebrow" style="text-align:center;display:block">How It Works</span>
+    <h2 class="value-headline">One call. One person. One perfect trip.</h2>
+    <p class="value-sub">
+      From your first enquiry to your last transfer, everything runs through us. No coordination. No chasing. No surprises.
+    </p>
+
+    <div class="value-steps">
+      <div class="value-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">Discovery Call</div>
+          <div class="step-desc">We start with a 20-minute call to understand exactly what you want — your style, your pace, your non-negotiables. This is where the trip starts taking shape.</div>
+        </div>
+      </div>
+      <div class="value-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">Your Bespoke Proposal</div>
+          <div class="step-desc">Within 48 hours we send you a curated proposal — hand-selected hotels, restaurant recommendations, experiences and a day-by-day itinerary designed specifically for you. Not a template. Not a copy-paste.</div>
+        </div>
+      </div>
+      <div class="value-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">We Handle Everything</div>
+          <div class="step-desc">Once approved, we book everything — hotel, transfers, restaurant reservations, private experiences, airport logistics. Every detail confirmed and documented before you leave.</div>
+        </div>
+      </div>
+      <div class="value-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">Your Itinerary, Delivered</div>
+          <div class="step-desc">You receive a beautifully designed day-by-day itinerary with every booking reference, contact, timing and recommendation. Everything you need, in one document.</div>
+        </div>
+      </div>
+      <div class="value-step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <div class="step-title">In-Trip Support</div>
+          <div class="step-desc">We remain available throughout your trip. If anything changes, needs adjusting, or goes wrong — you have one number to call. We fix it. You stay in holiday mode.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     PRICING
+════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container-wide">
+    <span class="eyebrow" style="text-align:center;display:block">Investment</span>
+    <h2 class="pricing-headline">Three ways to work with Architinerary.</h2>
+    <p class="pricing-sub">
+      Every package includes our full attention, trusted supplier network, and a guarantee that your trip will be handled — not just booked.
+    </p>
+
+    <div class="pricing-grid">
+
+      <!-- TIER 1 -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Itinerary</div>
+        <div class="pricing-name">The Blueprint</div>
+        <div class="pricing-price">£750 <span>/ trip</span></div>
+        <div class="pricing-desc">For those who want expert curation but prefer to handle their own bookings.</div>
+        <ul class="pricing-list">
+          <li>20-minute discovery call</li>
+          <li>Bespoke day-by-day itinerary</li>
+          <li>Hand-selected hotel recommendations</li>
+          <li>Restaurant curation with booking guidance</li>
+          <li>Destination insider notes</li>
+          <li>One round of revisions</li>
+        </ul>
+        <a href="mailto:architinerary@gmail.com" class="pricing-cta">Enquire Now</a>
+      </div>
+
+      <!-- TIER 2 FEATURED -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Full Concierge</div>
+        <div class="pricing-name">The Experience</div>
+        <div class="pricing-price">£2,000 <span>/ trip</span></div>
+        <div class="pricing-desc">Complete end-to-end planning and management. You arrive. We've handled everything.</div>
+        <ul class="pricing-list">
+          <li>Everything in The Blueprint</li>
+          <li>All bookings made on your behalf</li>
+          <li>Hotel reservations & upgrades requested</li>
+          <li>Restaurant reservations secured</li>
+          <li>Transfers & private transport arranged</li>
+          <li>In-trip support throughout</li>
+          <li>Post-trip debrief & future trip notes</li>
+        </ul>
+        <a href="mailto:architinerary@gmail.com" class="pricing-cta">Enquire Now</a>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="pricing-card">
+        <div class="pricing-tier">VIP</div>
+        <div class="pricing-name">The Architect</div>
+        <div class="pricing-price">£5,000+ <span>/ trip</span></div>
+        <div class="pricing-desc">For complex, high-value trips requiring full lifestyle management and premium access.</div>
+        <ul class="pricing-list">
+          <li>Everything in The Experience</li>
+          <li>Multi-destination trip architecture</li>
+          <li>Private villa & yacht sourcing</li>
+          <li>Private chef & event coordination</li>
+          <li>VIP access & priority reservations</li>
+          <li>Dedicated contact throughout</li>
+          <li>Annual travel relationship available</li>
+        </ul>
+        <a href="mailto:architinerary@gmail.com" class="pricing-cta">Enquire Now</a>
+      </div>
+
+    </div>
+
+    <p class="pricing-note">
+      All packages require a 50% deposit to confirm. The balance is due 14 days before departure. Pricing is per trip, not per person. Commission may be earned from trusted supplier partners — this never affects the quality or impartiality of our recommendations.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     GUARANTEE
+════════════════════════════════════ -->
+<section id="guarantee">
+  <div class="guarantee-inner">
+    <div class="guarantee-seal">✦</div>
+    <span class="eyebrow" style="text-align:center;display:block">Our Guarantee</span>
+    <h2 class="guarantee-headline">We don't just plan your trip.<br>We stake our reputation on it.</h2>
+    <p class="guarantee-text">
+      Luxury at this level comes with a promise. If your trip does not deliver what we agreed — the hotel, the experience, the standard — we will make it right. No excuses. No finger-pointing. No silence. We own every detail of your trip from the first call to the last transfer, and we stand behind every recommendation we make.
+    </p>
+
+    <div class="guarantee-points">
+      <div class="guarantee-point">
+        <div class="gp-title">If It's Wrong, We Fix It</div>
+        <div class="gp-text">Any issue during your trip gets resolved by us directly. You make one call. We handle the rest.</div>
+      </div>
+      <div class="guarantee-point">
+        <div class="gp-title">We Only Recommend What We Trust</div>
+        <div class="gp-text">Every hotel, restaurant and supplier in your itinerary has been researched and vetted. We never recommend a property we wouldn't send our own clients to.</div>
+      </div>
+      <div class="guarantee-point">
+        <div class="gp-title">Proposal Satisfaction Promise</div>
+        <div class="gp-text">If your initial proposal misses the mark, we revise it until it's right — at no extra cost. You don't pay for an itinerary you don't love.</div>
+      </div>
+      <div class="guarantee-point">
+        <div class="gp-title">No Hidden Fees</div>
+        <div class="gp-text">Our fees are agreed upfront. No surprise charges, no undisclosed markups, no ambiguity. What we quote is what you pay.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     VS COMPETITORS
+════════════════════════════════════ -->
+<section id="versus">
+  <div class="container-wide">
+    <span class="eyebrow" style="text-align:center;display:block">Why Architinerary</span>
+    <h2 class="versus-headline">Not every trip is created equal.<br>Neither is every service.</h2>
+    <p class="versus-sub">
+      Here is what you actually get with Architinerary versus the alternatives.
+    </p>
+
+    <table class="versus-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Booking.com / DIY</th>
+          <th>High Street Agent</th>
+          <th>Architinerary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Truly bespoke itinerary built for you</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="partial">Sometimes</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>All bookings handled on your behalf</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="partial">Partial</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Restaurant & experience access</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>One point of contact throughout</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="partial">Varies</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>In-trip support if anything goes wrong</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Content-led discovery (TikTok / Instagram)</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Trusted supplier network & commission deals</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="partial">Generic</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Full accountability & satisfaction guarantee</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Understands how clients discover luxury travel today</td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FINAL CTA
+════════════════════════════════════ -->
+<section id="cta">
+  <div class="container">
+    <h2 class="cta-headline">
+      Your next trip<br>should feel <em>effortless.</em>
+    </h2>
+    <p class="cta-sub">
+      Book a free 20-minute discovery call. Tell us where you want to go. We'll take it from there.
+    </p>
+    <div class="cta-stack">
+      <a href="mailto:architinerary@gmail.com" class="btn-primary">Book Discovery Call</a>
+      <span class="cta-note">Free · No obligation · Response within 24 hours</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">Architinerary</div>
+  <div class="footer-tag">Your trip, architected.</div>
+</footer>
+
+</body>
+</html>
